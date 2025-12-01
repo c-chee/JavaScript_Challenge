@@ -11,20 +11,34 @@
 
 // Creates a funtion called exerciseOfTheDay
 const exerciseOfTheDay = function() { 
-    // Prompt the user to enter an exercise while storing the input in the variable
-    let exercise = prompt("Enter today's exercise:"); 
+    // Begining of the message to be sent...
+    let message = "Today's exercise: ";
 
     // Returns a new function
-    return function() { 
-        // Log the input as 'Today's exercise: running'
-        console.log(`Today's exercise: ${exercise}`); 
+    return function(exerciseInput) { 
+        // Return the message for today exercise
+        return message + exerciseInput;
     }
 }
 
-//Calls the outer function, store the user answer in exericis, and returns inner function. 
-// Inner is not stored iin dailyExercise.
-const dailyExercise = exerciseOfTheDay(); 
+//Calls the outer function, store the message, and returns inner function. 
+// Inner is not stored in dailyExercise.
+const exercise = exerciseOfTheDay(); 
 
-// Calls inner function
-dailyExercise();
+// Calls inner function, to then add in to the the message what todays exercise is.
+
+console.log(exercise("Running")); 
+// Output: Today's exercise: Running
+
+
+  console.log(exercise("Swimming"));
+// Output: Today's exercise: Swimming
+
+
+  console.log(exercise("Dancing")); 
+// Output: Today's exercise: Dancing
+
+
+  console.log(exercise("Fencing")); 
+// Output: Today's exercise: Fencing
 
